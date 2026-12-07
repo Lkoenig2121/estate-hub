@@ -1,0 +1,26 @@
+{
+  "name": "estatehub",
+  "private": true,
+  "version": "0.1.0",
+  "description": "EstateHub – real estate management SaaS",
+  "packageManager": "pnpm@8.15.9",
+  "engines": {
+    "node": ">=20.10"
+  },
+  "scripts": {
+    "preinstall": "node scripts/ensure-env.mjs",
+    "dev": "node scripts/ensure-env.mjs && pnpm --filter @estatehub/database db:setup && pnpm --parallel --filter @estatehub/api --filter @estatehub/web dev",
+    "dev:api": "pnpm --filter @estatehub/api dev",
+    "dev:web": "pnpm --filter @estatehub/web dev",
+    "build": "pnpm --filter @estatehub/database generate && pnpm --filter @estatehub/api --filter @estatehub/web build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "db:generate": "pnpm --filter @estatehub/database generate",
+    "db:migrate": "pnpm --filter @estatehub/database migrate:dev",
+    "db:deploy": "pnpm --filter @estatehub/database migrate:deploy",
+    "db:seed": "pnpm --filter @estatehub/database seed",
+    "db:reset": "pnpm --filter @estatehub/database migrate:reset",
+    "db:studio": "pnpm --filter @estatehub/database studio"
+  }
+}

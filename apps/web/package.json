@@ -1,0 +1,42 @@
+{
+  "name": "@estatehub/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "start": "next start -p 3000",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@estatehub/types": "workspace:*",
+    "@googlemaps/js-api-loader": "1.16.10",
+    "@googlemaps/markerclusterer": "^2.6.2",
+    "clsx": "^2.1.1",
+    "lucide-react": "0.577.0",
+    "next": "15.5.29",
+    "react": "19.1.10",
+    "react-dom": "19.1.10",
+    "recharts": "2.15.4",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@estatehub/config": "workspace:*",
+    "@types/google.maps": "^3.58.1",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "autoprefixer": "^10.4.21",
+    "dotenv": "^16.4.7",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "15.5.29",
+    "postcss": "^8.5.6",
+    "tailwindcss": "3.4.19",
+    "typescript": "~5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

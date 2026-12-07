@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# builds
+dist/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# local object storage (uploaded files)
+storage/
+apps/api/storage/
+
+# tests / coverage
+coverage/
+
+# logs & os
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+storage-test/

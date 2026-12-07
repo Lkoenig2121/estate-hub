@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgis/postgis:16-3.5
+    container_name: estatehub-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: estatehub
+      POSTGRES_PASSWORD: estatehub
+      POSTGRES_DB: estatehub
+    ports:
+      - "5432:5432"
+    volumes:
+      - estatehub-pgdata:/var/lib/postgresql/data
+      - ./scripts/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U estatehub -d estatehub"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  estatehub-pgdata:
